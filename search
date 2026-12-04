@@ -1,0 +1,42 @@
+from collections import deque
+
+graph = {
+    'A': ['B', 'C'],
+    'B': ['D', 'E'],
+    'C': ['F', 'G'],
+    'D': [],
+    'E': [],
+    'F': [],
+    'G': []
+}
+
+def get_neighbors(node):
+    return graph.get(node, [])
+
+def bfs(start_node, goal_node):
+    queue = deque([start_node])
+    visited = set()
+
+    while queue:
+        current_node = queue.popleft()
+
+        if current_node == goal_node:
+            print("Goal node found:", current_node)
+            return True
+
+        if current_node not in visited:
+            visited.add(current_node)
+
+            for neighbor in get_neighbors(current_node):
+                if neighbor not in visited:
+                    queue.append(neighbor)
+
+    print("Goal node not found")
+    return False
+
+
+# Main program
+start = 'A'
+goal = 'G'
+
+bfs(start, goal)
